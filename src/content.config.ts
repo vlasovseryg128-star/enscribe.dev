@@ -1,6 +1,16 @@
+import { existsSync } from "node:fs"
+import { resolve } from "node:path"
 import { glob } from "astro/loaders"
 import { defineCollection, reference } from "astro:content"
 import { z } from "astro/zod"
+
+const privateAssetsReady = existsSync(
+  resolve(process.cwd(), "src/assets/fonts/MDLorien-Regular.woff2"),
+)
+const blogPattern =
+  process.env.NODE_ENV === "development" && !privateAssetsReady
+    ? "__private_assets_unavailable__/**/*.md"
+    : "**/[^_]*.md"
 
 const authors = defineCollection({
   loader: glob({
@@ -19,7 +29,7 @@ const authors = defineCollection({
 
 const blog = defineCollection({
   loader: glob({
-    pattern: "**/[^_]*.md",
+    pattern: blogPattern,
     base: "./src/content/blog",
   }),
   schema: ({ image }) =>
