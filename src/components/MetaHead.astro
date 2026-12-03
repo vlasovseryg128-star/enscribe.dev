@@ -1,8 +1,5 @@
 ---
 import { ClientRouter } from "astro:transitions"
-import sansWoff2 from "@/assets/fonts/MDLorien-Regular.woff2?url"
-import sansItalicWoff2 from "@/assets/fonts/MDLorien-Italic.woff2?url"
-import sansScWoff2 from "@/assets/fonts/MDLorienSC-Regular.woff2?url"
 import { SITE } from "@/consts"
 ---
 
@@ -56,17 +53,23 @@ import { SITE } from "@/consts"
     href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600&display=swap"
   >
 
-  <link rel="preload" href={sansWoff2} as="font" type="font/woff2" crossorigin>
   <link
     rel="preload"
-    href={sansItalicWoff2}
+    href="/fonts/MDLorien-Regular.woff2"
     as="font"
     type="font/woff2"
     crossorigin
   >
   <link
     rel="preload"
-    href={sansScWoff2}
+    href="/fonts/MDLorien-Italic.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  >
+  <link
+    rel="preload"
+    href="/fonts/MDLorienSC-Regular.woff2"
     as="font"
     type="font/woff2"
     crossorigin
